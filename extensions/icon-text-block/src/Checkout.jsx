@@ -38,22 +38,22 @@ function Extension() {
     <s-stack gap="base">
       {activeRows.map((row, i) => (
         <s-grid
-          gridTemplateColumns={`${iconSize}px 1fr`}
+          gridTemplateColumns={'auto 1fr'}
           gap="base"
           alignItems="center"
           key={i}
         >
           <s-grid-item>
             {row.iconUrl ? (
-              <s-image
-                src={row.iconUrl}
-                alt={row.heading}
-                inlineSize={`${iconSize}px`}
-                blockSize={`${iconSize}px`}
-                fit="contain"
-              />
+          <s-stack inlineSize={`${iconSize}px`} blockSize={`${iconSize}px`}>
+      <s-image
+        src={row.iconUrl}
+        alt={row.heading}
+        fit="cover"
+      />
+    </s-stack>
             ) : (
-              row.icon && <s-icon type={row.icon} size="large-200" />
+              row.icon && <s-icon type={row.icon} size="large-100" />
             )}
           </s-grid-item>
           <s-grid-item>
