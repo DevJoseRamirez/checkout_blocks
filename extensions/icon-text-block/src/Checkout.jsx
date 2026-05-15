@@ -35,7 +35,9 @@ function Extension() {
   if (activeRows.length === 0) return null;
 
   return (
-    <s-stack gap="base">
+    <s-stack 
+    // paddingBlock='base'
+    gap="base">
       {activeRows.map((row, i) => (
         <s-grid
           gridTemplateColumns={'auto 1fr'}
