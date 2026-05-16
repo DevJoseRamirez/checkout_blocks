@@ -13,19 +13,19 @@ function Extension() {
   const rows = [
     {
       icon: shopify.settings.value.icon_1 || 'gift',
-      iconUrl: shopify.settings.value.icon_url_1 || '',
+      iconUrl: shopify.settings.value.icon_url_1 || 'https://cdn.shopify.com/s/files/1/0880/6173/9289/files/365-Day_Money-Back_Guarantee.png?v=1778889739',
       heading: shopify.settings.value.heading_1 || '365-Day Money-Back Guarantee',
       body: shopify.settings.value.body_1 || 'If you are not satisfied with your order, we’ll make it right!',
     },
     {
       icon: shopify.settings.value.icon_2 || 'lock',
-      iconUrl: shopify.settings.value.icon_url_2 || '',
+      iconUrl: shopify.settings.value.icon_url_2 || 'https://cdn.shopify.com/s/files/1/0880/6173/9289/files/Secure_Checkout.png?v=1778889739',
       heading: shopify.settings.value.heading_2 || 'Secure Checkout',
       body: shopify.settings.value.body_2 || 'Safe and Secure Guaranteed! All information is encrypted and transmitted without risk using a Secure Socket Layer (SSL) protocol .',
     },
     {
       icon: shopify.settings.value.icon_3 || 'delivery',
-      iconUrl: shopify.settings.value.icon_url_3 || '',
+      iconUrl: shopify.settings.value.icon_url_3 || 'https://cdn.shopify.com/s/files/1/0880/6173/9289/files/Over_75_000_Shipped_Products.png?v=1778889739',
       heading: shopify.settings.value.heading_3 || 'Over 75,000+ Shipped Products',
       body: shopify.settings.value.body_3 || 'Happy customers and real results',
     },
