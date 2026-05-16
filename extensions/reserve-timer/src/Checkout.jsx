@@ -10,7 +10,7 @@ function Extension() {
   const durationMinutes = parseInt(shopify.settings.value.duration_minutes, 10) || 5;
   const durationSeconds = durationMinutes * 60;
   const message = shopify.settings.value.message_text || 'Due to high demand your order is reserved for:';
-  const expiredMessage = shopify.settings.value.expired_text || 'Your reservation has expired. Complete your order now!';
+  const expiredMessage = shopify.settings.value.expired_text || 'Your reservation has expired. Complete your order before its gone!';
   const tone = shopify.settings.value.banner_tone || 'critical';
 
   const [secondsLeft, setSecondsLeft] = useState(durationSeconds);
@@ -32,14 +32,14 @@ function Extension() {
   if (secondsLeft <= 0) {
     return (
       <s-banner tone={tone}>
-        <s-text type="strong" emphasis="bold">{expiredMessage}</s-text>
+        <s-text type="strong">{expiredMessage}</s-text>
       </s-banner>
     );
   }
 
   return (
-    <s-banner tone={tone}>
-      <s-text type="strong" emphasis="bold">{message} {formatTime(secondsLeft)}</s-text>
+    <s-banner tone={tone}> 
+      <s-text type="strong">{message} {formatTime(secondsLeft)}</s-text>
     </s-banner>
   );
 }

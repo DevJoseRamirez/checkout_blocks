@@ -12,22 +12,22 @@ function Extension() {
 
   const rows = [
     {
-      icon: shopify.settings.value.icon_1 || 'return',
+      icon: shopify.settings.value.icon_1 || 'gift',
       iconUrl: shopify.settings.value.icon_url_1 || '',
-      heading: shopify.settings.value.heading_1 || 'GUARANTEES',
-      body: shopify.settings.value.body_1 || 'Guarantee text',
+      heading: shopify.settings.value.heading_1 || '365-Day Money-Back Guarantee',
+      body: shopify.settings.value.body_1 || 'If you are not satisfied with your order, we’ll make it right!',
     },
     {
       icon: shopify.settings.value.icon_2 || 'lock',
       iconUrl: shopify.settings.value.icon_url_2 || '',
       heading: shopify.settings.value.heading_2 || 'Secure Checkout',
-      body: shopify.settings.value.body_2 || 'Secure checkout text',
+      body: shopify.settings.value.body_2 || 'Safe and Secure Guaranteed! All information is encrypted and transmitted without risk using a Secure Socket Layer (SSL) protocol .',
     },
     {
       icon: shopify.settings.value.icon_3 || 'delivery',
       iconUrl: shopify.settings.value.icon_url_3 || '',
-      heading: shopify.settings.value.heading_3 || 'Fast Shipping',
-      body: shopify.settings.value.body_3 || 'Fast shipping text',
+      heading: shopify.settings.value.heading_3 || 'Over 75,000+ Shipped Products',
+      body: shopify.settings.value.body_3 || 'Happy customers and real results',
     },
   ];
 
@@ -37,7 +37,7 @@ function Extension() {
   return (
     <s-stack 
     // paddingBlock='base'
-    gap="base">
+    gap="base" paddingBlockEnd="base">
       {activeRows.map((row, i) => (
         <s-grid
           gridTemplateColumns={'auto 1fr'}
@@ -59,10 +59,10 @@ function Extension() {
             )}
           </s-grid-item>
           <s-grid-item>
-            <s-stack gap="extra-tight">
-              <s-text emphasis="bold">{row.heading}</s-text>
+              <s-stack gap="small-400">
+              <s-heading type="strong" >{row.heading}</s-heading>
               {row.body && (
-                <s-text size="small" tone="subdued">{row.body}</s-text>
+                <s-text color="subdued">{row.body}</s-text>
               )}
             </s-stack>
           </s-grid-item>
