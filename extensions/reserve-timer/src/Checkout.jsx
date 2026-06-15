@@ -10,7 +10,7 @@ function Extension() {
   const durationMinutes = parseInt(shopify.settings.value.duration_minutes, 10) || 5;
   const durationSeconds = durationMinutes * 60;
   const message = shopify.settings.value.message_text || 'Due to high demand your order is reserved for:';
-  const expiredMessage = shopify.settings.value.expired_text || 'Your reservation has expired. Complete your order before its gone!';
+  const expiredMessage = shopify.settings.value.expired_text || 'Your reserved order window has closed please refresh to check availability';
   const tone = shopify.settings.value.banner_tone || 'critical';
 
   const [secondsLeft, setSecondsLeft] = useState(durationSeconds);
