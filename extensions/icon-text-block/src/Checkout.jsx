@@ -10,9 +10,9 @@ function Extension() {
   const iconSize = s.icon_size || '36';
 
   const rows = [
-    { iconUrl: s.icon_url_1 || '', fallback: 'location', heading: s.heading_1 || 'US Fulfillment', body: s.body_1 || '' },
-    { iconUrl: s.icon_url_2 || '', fallback: 'truck', heading: s.heading_2 || 'Shipping & Easy Returns', body: s.body_2 || '' },
-    { iconUrl: s.icon_url_3 || '', fallback: 'profile', heading: s.heading_3 || '100,000+ Happy Customers', body: s.body_3 || '' },
+    { iconUrl: s.icon_url_1 || '', fallback: 'clipboard', heading: s.heading_1 || 'Third-Party Tested', body: s.body_1 || '' },
+    { iconUrl: s.icon_url_2 || '', fallback: 'check-circle', heading: s.heading_2 || 'No Artificial Flavors', body: s.body_2 || '' },
+    { iconUrl: s.icon_url_3 || '', fallback: 'truck', heading: s.heading_3 || 'Secure Shipping & Easy Returns', body: s.body_3 || '' },
   ].filter((r) => r.heading);
 
   if (rows.length === 0) return null;
