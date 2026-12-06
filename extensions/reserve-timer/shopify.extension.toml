@@ -13,34 +13,36 @@ module = "./src/Checkout.jsx"
 target = "purchase.checkout.block.render"
 
 [extensions.capabilities]
-api_access = true
-
-[[extensions.metafields]]
-namespace = "$app"
-key = "timerStart"
+api_access = false
 
 [extensions.settings]
+
+[[extensions.settings.fields]]
+key = "banner_text"
+type = "single_line_text_field"
+name = "Discount banner text"
+description = "Top banner. Default: CYBER MONDAY SALE DISCOUNT APPLIED. Type none to hide the banner."
 
 [[extensions.settings.fields]]
 key = "duration_minutes"
 type = "single_line_text_field"
 name = "Timer duration (minutes)"
-description = "How long the reservation lasts, e.g. 5, 10. Default is 5"
+description = "How long the reservation lasts. Default 5"
 
 [[extensions.settings.fields]]
 key = "message_text"
 type = "single_line_text_field"
 name = "Timer message"
-description = "Text before the countdown. Default: Due to high demand your order is reserved for:"
+description = "Text before the countdown. Default: Your order is reserved for:"
 
 [[extensions.settings.fields]]
 key = "expired_text"
 type = "single_line_text_field"
 name = "Expired message"
-description = "Text shown when timer runs out. Default: Your reservation has expired. Complete your order soon!"
+description = "Shown when the timer hits zero. Default: Complete your order soon to keep your discount!"
 
 [[extensions.settings.fields]]
 key = "banner_tone"
 type = "single_line_text_field"
 name = "Banner tone"
-description = "Visual style: critical, warning, info, success. Default: critical"
+description = "One of: success (green), info, warning, critical, auto. Default: success"

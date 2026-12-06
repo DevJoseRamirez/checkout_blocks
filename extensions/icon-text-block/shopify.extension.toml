@@ -1,7 +1,6 @@
 api_version = "2026-04"
 uid = "a75a2ab0-2796-f9ae-1a8f-b208d1ee752841ce13bb"
 
-
 [[extensions]]
 name = "icon-text-block"
 handle = "icon-text-block"
@@ -16,84 +15,60 @@ api_access = false
 
 [extensions.settings]
 
+[[extensions.settings.fields]]
+key = "icon_size"
+type = "single_line_text_field"
+name = "Icon size (px)"
+description = "Default 36"
+
 # Row 1
+[[extensions.settings.fields]]
+key = "icon_url_1"
+type = "single_line_text_field"
+name = "Row 1 - Icon URL (optional)"
+description = "CDN URL. Upload via Settings > Files"
 
 [[extensions.settings.fields]]
 key = "heading_1"
 type = "single_line_text_field"
 name = "Row 1 - Heading"
+description = "Default: US Fulfillment"
 
 [[extensions.settings.fields]]
 key = "body_1"
 type = "single_line_text_field"
-name = "Row 1 - Body text"
-
-[[extensions.settings.fields]]
-key = "icon_1"
-type = "single_line_text_field"
-name = "Row 1 - Icon"
-description = "Checkout icon: delivery, lock, store, cart, discount, gift, note, info, success, warning, critical, returned, disabled, calendar, clock"
-
-[[extensions.settings.fields]]
-key = "icon_url_1"
-type = "single_line_text_field"
-name = "Row 1 - Custom Icon URL (optional)"
-description = "Paste a CDN image URL to override the default icon. Upload via Settings > Files"
-
-
+name = "Row 1 - Body text (optional)"
 
 # Row 2
+[[extensions.settings.fields]]
+key = "icon_url_2"
+type = "single_line_text_field"
+name = "Row 2 - Icon URL (optional)"
+
 [[extensions.settings.fields]]
 key = "heading_2"
 type = "single_line_text_field"
 name = "Row 2 - Heading"
+description = "Default: Shipping & Easy Returns"
 
 [[extensions.settings.fields]]
 key = "body_2"
 type = "single_line_text_field"
-name = "Row 2 - Body text"
-
-[[extensions.settings.fields]]
-key = "icon_2"
-type = "single_line_text_field"
-name = "Row 2 - Icon"
-description = "Checkout icon: delivery, lock, store, cart, discount, gift, note, info, success, warning, critical, returned, disabled, calendar, clock"
-
-[[extensions.settings.fields]]
-key = "icon_url_2"
-type = "single_line_text_field"
-name = "Row 2 - Custom Icon URL (optional)"
-description = "Paste a CDN image URL to override the default icon. Upload via Settings > Files"
-
-
+name = "Row 2 - Body text (optional)"
 
 # Row 3
+[[extensions.settings.fields]]
+key = "icon_url_3"
+type = "single_line_text_field"
+name = "Row 3 - Icon URL (optional)"
+
 [[extensions.settings.fields]]
 key = "heading_3"
 type = "single_line_text_field"
 name = "Row 3 - Heading"
+description = "Default: 100,000+ Happy Customers"
 
 [[extensions.settings.fields]]
 key = "body_3"
 type = "single_line_text_field"
-name = "Row 3 - Body text"
-
-[[extensions.settings.fields]]
-key = "icon_3"
-type = "single_line_text_field"
-name = "Row 3 - Icon"
-description = "Checkout icon: delivery, lock, store, cart, discount, gift, note, info, success, warning, critical, returned, disabled, calendar, clock"
-
-[[extensions.settings.fields]]
-key = "icon_url_3"
-type = "single_line_text_field"
-name = "Row 3 - Custom Icon URL (optional)"
-description = "Paste a CDN image URL to override the default icon. Upload via Settings > Files"
-
-
-
-[[extensions.settings.fields]]
-key = "icon_size"
-type = "single_line_text_field"
-name = "Icon size (px)"
-description = "Width/height of icons in pixels, e.g. 32, 40, 48. Default is 40"
+name = "Row 3 - Body text (optional)"
