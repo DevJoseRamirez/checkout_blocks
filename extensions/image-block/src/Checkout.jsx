@@ -17,11 +17,23 @@ function parseRatio(value) {
   return w > 0 && h > 0 ? `${w}/${h}` : DEFAULT_RATIO;
 }
 
+const DEFAULT_MAX_WIDTH = '90%';
+
+// "80%" -> "80%", "400" or "400px" -> "400px", "0" -> null (always fill).
+function parseMaxWidth(value) {
+  const match = /^\s*(\d+(?:\.\d+)?)\s*(%|px)?\s*$/i.exec(value || '');
+  if (!match) return DEFAULT_MAX_WIDTH;
+  const n = parseFloat(match[1]);
+  if (n <= 0) return null;
+  if (match[2] === '%') return n >= 100 ? null : `${n}%`;
+  return `${n}px`;
+}
+
 function Extension() {
   const s = shopify.settings.value;
   const imageUrl = s.image_url || '';
   const altText = s.alt_text || '';
-  const maxWidth = parseInt(s.max_width, 10);
+  const maxWidth = parseMaxWidth(s.max_width);
   const aspectRatio = parseRatio(s.aspect_ratio);
 
   if (!imageUrl) return null;
@@ -30,5 +42,14 @@ function Extension() {
     <s-image src={imageUrl} alt={altText} inlineSize="fill" aspectRatio={aspectRatio} objectFit="contain" />
   );
 
-  return Number.isNaN(maxWidth) ? image : <s-box maxInlineSize={`${maxWidth}px`}>{image}</s-box>;
+  if (!maxWidth) return image;
+
+  // Fills the width up to maxWidth (e.g. 80% of the column, or a px cap), centered.
+  return (
+    <s-stack alignItems="center">
+      <s-box inlineSize="100%" maxInlineSize={maxWidth}>
+        {image}
+      </s-box>
+    </s-stack>
+  );
 }

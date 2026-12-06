@@ -5,38 +5,50 @@ export default async () => {
   render(<Extension />, document.body);
 };
 
-// Checkout extensions can't use custom CSS/hex colors; icons accept these tones.
-const TONES = ['auto', 'neutral', 'info', 'success', 'warning', 'critical', 'custom'];
+// The rating row is a designed image so it can use exact brand colors, which
+// checkout components can't. Height follows the image's ratio.
+const DEFAULT_RATIO = '853/56';
+const DEFAULT_MAX_WIDTH = '90%';
+
+// "853/56", "853x56" or "15" -> "853/56" / "15/1"
+function parseRatio(value) {
+  const match = /^\s*(\d+(?:\.\d+)?)\s*(?:[\/x:]\s*(\d+(?:\.\d+)?))?\s*$/i.exec(value || '');
+  if (!match) return DEFAULT_RATIO;
+  const w = parseFloat(match[1]);
+  const h = match[2] ? parseFloat(match[2]) : 1;
+  return w > 0 && h > 0 ? `${w}/${h}` : DEFAULT_RATIO;
+}
+
+// "90%" -> "90%", "400"/"400px" -> "400px"; 0 or 100% -> null (full width); blank -> default.
+function parseMaxWidth(value) {
+  const match = /^\s*(\d+(?:\.\d+)?)\s*(%|px)?\s*$/i.exec(value || '');
+  if (!match) return DEFAULT_MAX_WIDTH;
+  const n = parseFloat(match[1]);
+  if (n <= 0) return null;
+  if (match[2] === '%') return n >= 100 ? null : `${n}%`;
+  return `${n}px`;
+}
 
 function Extension() {
   const s = shopify.settings.value;
-  const parsed = parseInt(s.star_count, 10);
-  const starCount = Number.isNaN(parsed) ? 5 : Math.max(0, Math.min(5, parsed));
-  const headline = s.headline || 'Over 100,000+ Happy Customers';
-  const starTone = TONES.includes(s.star_tone) ? s.star_tone : 'warning';
+  const imageUrl = s.image_url || '';
+  const altText = s.alt_text || 'Rated 5 stars by over 100,000 happy customers';
+  const ratio = parseRatio(s.image_size);
+  const maxWidth = parseMaxWidth(s.max_width);
 
-  const avatarUrl = s.avatar_url || '';
+  if (!imageUrl) return null;
+
+  const image = (
+    <s-image src={imageUrl} alt={altText} inlineSize="fill" aspectRatio={ratio} objectFit="contain" />
+  );
+
+  if (!maxWidth) return image;
 
   return (
-    <s-stack direction="inline" gap="small-200" alignItems="center">
-      <s-stack direction="inline" gap="none" alignItems="center">
-        {[0, 1, 2, 3, 4].map((i) =>
-          i < starCount ? (
-            <s-icon key={i} type="star-filled" tone={starTone} size="small" />
-          ) : (
-            <s-icon key={i} type="star" tone="neutral" size="small" />
-          )
-        )}
-      </s-stack>
-
-      {/* Avatar cluster: one wide image, scaled to fit a 72x24 slot */}
-      {avatarUrl && (
-        <s-box inlineSize="72px" blockSize="24px" overflow="hidden">
-          <s-image src={avatarUrl} alt="Happy customers" objectFit="contain" />
-        </s-box>
-      )}
-
-      <s-text type="strong">{headline}</s-text>
+    <s-stack alignItems="center">
+      <s-box inlineSize="100%" maxInlineSize={maxWidth}>
+        {image}
+      </s-box>
     </s-stack>
   );
 }

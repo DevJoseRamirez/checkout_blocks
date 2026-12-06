@@ -6,14 +6,28 @@ export default async () => {
   render(<Extension />, document.body);
 };
 
-// Checkout extensions can't use custom CSS/hex colors; banners and icons use tones.
+// Checkout extensions can't use custom CSS/hex colors: text and icons use tones,
+// boxes can only be transparent / subdued (light gray) / base.
+const TONES = ['auto', 'neutral', 'info', 'success', 'warning', 'critical', 'custom'];
 const BANNER_TONES = ['auto', 'info', 'success', 'warning', 'critical'];
+const DEFAULT_HEADER_RATIO = '12/1';
+
+// "853/56", "853x56" or "12" -> "853/56" / "12/1"
+function parseRatio(value) {
+  const match = /^\s*(\d+(?:\.\d+)?)\s*(?:[\/x:]\s*(\d+(?:\.\d+)?))?\s*$/i.exec(value || '');
+  if (!match) return DEFAULT_HEADER_RATIO;
+  const w = parseFloat(match[1]);
+  const h = match[2] ? parseFloat(match[2]) : 1;
+  return w > 0 && h > 0 ? `${w}/${h}` : DEFAULT_HEADER_RATIO;
+}
 
 function Extension() {
   const s = shopify.settings.value;
-  // Blank uses the default; type "none" to hide the banner.
+  // Blank uses the default; type "none" to hide the header.
   const bannerText = s.banner_text === 'none' ? '' : s.banner_text || 'CYBER MONDAY SALE DISCOUNT APPLIED';
-  const tone = BANNER_TONES.includes(s.banner_tone) ? s.banner_tone : 'success';
+  const headerImageUrl = s.header_image_url || '';
+  const headerRatio = parseRatio(s.header_image_size);
+  const tone = TONES.includes(s.banner_tone) ? s.banner_tone : 'success';
   const durationMinutes = parseInt(s.duration_minutes, 10) || 5;
   const durationSeconds = durationMinutes * 60;
   const message = s.message_text || 'Your order is reserved for:';
@@ -38,15 +52,35 @@ function Extension() {
   const countdownLine =
     secondsLeft <= 0 ? expiredMessage : `${message} ${formatTime(secondsLeft)} minutes`;
 
+  // Header: an uploaded image (exact brand look) or the green banner with text.
+  let header = null;
+  if (headerImageUrl) {
+    header = (
+      <s-image
+        src={headerImageUrl}
+        alt={bannerText}
+        inlineSize="fill"
+        aspectRatio={headerRatio}
+        objectFit="contain"
+      />
+    );
+  } else if (bannerText) {
+    // Green banner: the only component with a colored fill. Its own corners are
+    // always rounded (not adjustable in checkout).
+    header = <s-banner tone={BANNER_TONES.includes(tone) ? tone : 'success'} heading={bannerText} />;
+  }
+
+  // Outer box rounds the corners and clips the header. A header image gets a
+  // square bottom edge; the banner keeps its own rounded corners.
   return (
     <s-box border="base" borderRadius="base" overflow="hidden">
       <s-stack gap="none">
-        {bannerText && <s-banner tone={tone} heading={bannerText} />}
+        {header}
 
-        <s-box padding="small-100">
+        <s-box padding="small-100 base">
           <s-stack direction="inline" gap="small-300" alignItems="center">
-            <s-icon type="clock" tone={tone} />
-            <s-text type="small">{countdownLine}</s-text>
+            <s-icon type="info" tone={tone} />
+            <s-text type="strong" tone={tone}>{countdownLine}</s-text>
           </s-stack>
         </s-box>
       </s-stack>

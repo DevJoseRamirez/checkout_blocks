@@ -5,31 +5,49 @@ export default async () => {
   render(<Extension />, document.body);
 };
 
-// Checkout extensions can't use custom CSS/hex colors; icons accept these tones.
-const TONES = ['auto', 'neutral', 'info', 'success', 'warning', 'critical', 'custom'];
+// The guarantee is a designed image so it can use exact brand colors, which
+// checkout components can't. Full width; height follows the image's ratio.
+const DEFAULT_RATIO = '225/211';
+
+// "1000/250", "1000x250" or "4" -> "1000/250" / "4/1"
+function parseRatio(value) {
+  const match = /^\s*(\d+(?:\.\d+)?)\s*(?:[\/x:]\s*(\d+(?:\.\d+)?))?\s*$/i.exec(value || '');
+  if (!match) return DEFAULT_RATIO;
+  const w = parseFloat(match[1]);
+  const h = match[2] ? parseFloat(match[2]) : 1;
+  return w > 0 && h > 0 ? `${w}/${h}` : DEFAULT_RATIO;
+}
+
+// "90%" -> "90%", "400"/"400px" -> "400px"; blank, 0 or 100% -> null (full width).
+function parseMaxWidth(value) {
+  const match = /^\s*(\d+(?:\.\d+)?)\s*(%|px)?\s*$/i.exec(value || '');
+  if (!match) return null;
+  const n = parseFloat(match[1]);
+  if (n <= 0) return null;
+  if (match[2] === '%') return n >= 100 ? null : `${n}%`;
+  return `${n}px`;
+}
 
 function Extension() {
   const s = shopify.settings.value;
-  const title = s.guarantee_title || '365-Day Money-Back Guarantee';
-  const subtitle = s.guarantee_subtitle || "Feel the difference or we'll make it right.";
-  const iconUrl = s.guarantee_icon_url || '';
-  const accentTone = TONES.includes(s.accent_tone) ? s.accent_tone : 'success';
+  const imageUrl = s.image_url || '';
+  const altText = s.alt_text || '365-Day Money-Back Guarantee';
+  const ratio = parseRatio(s.image_size);
+  const maxWidth = parseMaxWidth(s.max_width);
+
+  if (!imageUrl) return null;
+
+  const image = (
+    <s-image src={imageUrl} alt={altText} inlineSize="fill" aspectRatio={ratio} objectFit="contain" />
+  );
+
+  if (!maxWidth) return image;
 
   return (
-    <s-box background="subdued" borderRadius="base" padding="base" border="base">
-      <s-stack direction="inline" gap="base" alignItems="center">
-        {iconUrl ? (
-          <s-box inlineSize="36px" blockSize="36px">
-            <s-image src={iconUrl} alt={title} objectFit="contain" />
-          </s-box>
-        ) : (
-          <s-icon type="check-circle-filled" tone={accentTone} size="large-100" />
-        )}
-        <s-stack gap="small-500">
-          <s-text type="strong">{title}</s-text>
-          <s-text type="small" color="subdued">{subtitle}</s-text>
-        </s-stack>
-      </s-stack>
-    </s-box>
+    <s-stack alignItems="center">
+      <s-box inlineSize="100%" maxInlineSize={maxWidth}>
+        {image}
+      </s-box>
+    </s-stack>
   );
 }

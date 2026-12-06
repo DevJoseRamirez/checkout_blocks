@@ -20,8 +20,20 @@ api_access = false
 [[extensions.settings.fields]]
 key = "banner_text"
 type = "single_line_text_field"
-name = "Discount banner text"
-description = "Top banner. Default: CYBER MONDAY SALE DISCOUNT APPLIED. Type none to hide the banner."
+name = "Header text"
+description = "Text in the top strip. Default: CYBER MONDAY SALE DISCOUNT APPLIED. Type none to hide the header."
+
+[[extensions.settings.fields]]
+key = "header_image_url"
+type = "single_line_text_field"
+name = "Header image URL (optional)"
+description = "Use an uploaded image as the top strip instead of text, e.g. a dark green bar with white text. Upload via Settings > Files"
+
+[[extensions.settings.fields]]
+key = "header_image_size"
+type = "single_line_text_field"
+name = "Header image size (width/height)"
+description = "Pixel size of the header image, e.g. 800/60, so it fills the width without cropping. Default 12/1"
 
 [[extensions.settings.fields]]
 key = "duration_minutes"
@@ -44,5 +56,5 @@ description = "Shown when the timer hits zero. Default: Complete your order soon
 [[extensions.settings.fields]]
 key = "banner_tone"
 type = "single_line_text_field"
-name = "Banner tone"
-description = "One of: success (green), info, warning, critical, auto. Default: success"
+name = "Accent tone"
+description = "Color of the icons and timer text. One of: success (green), warning, info, critical, neutral, auto, custom. custom = your checkout branding decorative color (set via the Checkout Branding API). Default: success"
