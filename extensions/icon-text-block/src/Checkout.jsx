@@ -51,7 +51,7 @@ function Extension() {
       <s-image
         src={row.iconUrl}
         alt={row.heading}
-        fit="cover"
+        objectFit="cover"
       />
     </s-stack>
             ) : (
