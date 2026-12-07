@@ -26,14 +26,26 @@ description = "Text in the top strip. Default: CYBER MONDAY SALE DISCOUNT APPLIE
 [[extensions.settings.fields]]
 key = "header_image_url"
 type = "single_line_text_field"
-name = "Header image URL (optional)"
+name = "Header image URL (desktop, optional)"
 description = "Use an uploaded image as the top strip instead of text, e.g. a dark green bar with white text. Upload via Settings > Files"
 
 [[extensions.settings.fields]]
 key = "header_image_size"
 type = "single_line_text_field"
 name = "Header image size (width/height)"
-description = "Pixel size of the header image, e.g. 800/60, so it fills the width without cropping. Default 12/1"
+description = "Pixel size of the header image, e.g. 1000/120, so it fills the full width and its height matches the image. Leave blank for automatic height (recommended)"
+
+[[extensions.settings.fields]]
+key = "header_image_url_mobile"
+type = "single_line_text_field"
+name = "Mobile header image URL (optional)"
+description = "Shown instead of the header image on phones (when the block is narrower than 500px). Leave blank to use the header image everywhere"
+
+[[extensions.settings.fields]]
+key = "header_image_size_mobile"
+type = "single_line_text_field"
+name = "Mobile header image size (width/height)"
+description = "Pixel size of the mobile header image. Leave blank for automatic height (recommended)"
 
 [[extensions.settings.fields]]
 key = "duration_minutes"

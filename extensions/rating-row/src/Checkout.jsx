@@ -7,7 +7,8 @@ export default async () => {
 
 // The rating row is a designed image so it can use exact brand colors, which
 // checkout components can't. Height follows the image's ratio.
-const DEFAULT_RATIO = '853/56';
+// No ratio = height auto (image shows at its natural shape, scaled to fit).
+const DEFAULT_RATIO = null;
 const DEFAULT_MAX_WIDTH = '90%';
 
 // "853/56", "853x56" or "15" -> "853/56" / "15/1"
@@ -39,7 +40,7 @@ function Extension() {
   if (!imageUrl) return null;
 
   const image = (
-    <s-image src={imageUrl} alt={altText} inlineSize="fill" aspectRatio={ratio} objectFit="contain" />
+    <s-image src={imageUrl} alt={altText} inlineSize={ratio ? 'fill' : 'auto'} aspectRatio={ratio || undefined} objectFit="contain" />
   );
 
   if (!maxWidth) return image;

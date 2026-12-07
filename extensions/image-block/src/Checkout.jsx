@@ -7,7 +7,8 @@ export default async () => {
 
 // Checkout has no CSS "height: auto". The equivalent is a full-width image with
 // the image's own width/height ratio, so the height follows the width.
-const DEFAULT_RATIO = '853/56';
+// No ratio = height auto (image shows at its natural shape, scaled to fit).
+const DEFAULT_RATIO = null;
 
 function parseRatio(value) {
   const match = /^\s*(\d+(?:\.\d+)?)\s*(?:[\/x:]\s*(\d+(?:\.\d+)?))?\s*$/i.exec(value || '');
@@ -39,7 +40,7 @@ function Extension() {
   if (!imageUrl) return null;
 
   const image = (
-    <s-image src={imageUrl} alt={altText} inlineSize="fill" aspectRatio={aspectRatio} objectFit="contain" />
+    <s-image src={imageUrl} alt={altText} inlineSize={aspectRatio ? 'fill' : 'auto'} aspectRatio={aspectRatio || undefined} objectFit="contain" />
   );
 
   if (!maxWidth) return image;

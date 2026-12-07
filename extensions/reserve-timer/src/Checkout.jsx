@@ -10,7 +10,10 @@ export default async () => {
 // boxes can only be transparent / subdued (light gray) / base.
 const TONES = ['auto', 'neutral', 'info', 'success', 'warning', 'critical', 'custom'];
 const BANNER_TONES = ['auto', 'info', 'success', 'warning', 'critical'];
-const DEFAULT_HEADER_RATIO = '12/1';
+// Block narrower than this shows the mobile header image.
+const MOBILE_BREAKPOINT = '500px';
+// No ratio = height auto (image shows at its natural shape, scaled to fit).
+const DEFAULT_HEADER_RATIO = null;
 
 // "853/56", "853x56" or "12" -> "853/56" / "12/1"
 function parseRatio(value) {
@@ -27,6 +30,8 @@ function Extension() {
   const bannerText = s.banner_text === 'none' ? '' : s.banner_text || 'CYBER MONDAY SALE DISCOUNT APPLIED';
   const headerImageUrl = s.header_image_url || '';
   const headerRatio = parseRatio(s.header_image_size);
+  const mobileImageUrl = s.header_image_url_mobile || '';
+  const mobileRatio = parseRatio(s.header_image_size_mobile);
   const tone = TONES.includes(s.banner_tone) ? s.banner_tone : 'success';
   const durationMinutes = parseInt(s.duration_minutes, 10) || 5;
   const durationSeconds = durationMinutes * 60;
@@ -54,16 +59,29 @@ function Extension() {
 
   // Header: an uploaded image (exact brand look) or the green banner with text.
   let header = null;
-  if (headerImageUrl) {
+  const headerImage = (url, ratio) => (
+    <s-image
+      src={url}
+      alt={bannerText}
+      inlineSize={ratio ? 'fill' : 'auto'}
+      aspectRatio={ratio || undefined}
+      objectFit="contain"
+    />
+  );
+  if (headerImageUrl && mobileImageUrl) {
+    // Both loaded; the block's own width decides which one shows.
     header = (
-      <s-image
-        src={headerImageUrl}
-        alt={bannerText}
-        inlineSize="fill"
-        aspectRatio={headerRatio}
-        objectFit="contain"
-      />
+      <s-query-container>
+        <s-box display={`@container (inline-size > ${MOBILE_BREAKPOINT}) auto, none`}>
+          {headerImage(headerImageUrl, headerRatio)}
+        </s-box>
+        <s-box display={`@container (inline-size > ${MOBILE_BREAKPOINT}) none, auto`}>
+          {headerImage(mobileImageUrl, mobileRatio)}
+        </s-box>
+      </s-query-container>
     );
+  } else if (headerImageUrl || mobileImageUrl) {
+    header = headerImage(headerImageUrl || mobileImageUrl, headerImageUrl ? headerRatio : mobileRatio);
   } else if (bannerText) {
     // Green banner: the only component with a colored fill. Its own corners are
     // always rounded (not adjustable in checkout).
@@ -78,7 +96,7 @@ function Extension() {
         {header}
 
         <s-box padding="small-100 base">
-          <s-stack direction="inline" gap="small-300" alignItems="center">
+          <s-stack direction="inline" gap="small-300" alignItems="center" justifyContent="center">
             <s-icon type="info" tone={tone} />
             <s-text type="strong" tone={tone}>{countdownLine}</s-text>
           </s-stack>

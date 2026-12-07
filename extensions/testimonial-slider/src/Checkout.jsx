@@ -6,10 +6,11 @@ export default async () => {
 };
 
 const MAX_IMAGES = 6;
-// Card width as a share of the checkout column, so the next card peeks in.
-const DEFAULT_WIDTH = '70%';
+// Fixed card width; on narrow screens the next card peeks in at the edge.
+const DEFAULT_WIDTH = '260px';
 const DEFAULT_MAX_WIDTH = '260px';
-const DEFAULT_RATIO = '4/5';
+// No ratio = height auto (image shows at its natural shape, scaled to fit).
+const DEFAULT_RATIO = null;
 
 // "1080/1350", "1080x1350" or "0.8" -> "1080/1350" / "0.8/1"
 function parseRatio(value) {
@@ -52,10 +53,10 @@ function Extension() {
 
       {/* One non-wrapping row of images that free-scrolls sideways. overflow is "block inline". */}
       <s-scroll-box overflow="hidden auto">
-        <s-grid gridTemplateColumns={`repeat(${images.length}, ${column})`} gap="base">
+        <s-grid gridTemplateColumns={`repeat(${images.length}, ${column})`} gap="small">
           {images.map((img, i) => (
             <s-box key={i} inlineSize="100%" borderRadius="base" overflow="hidden">
-              <s-image src={img.url} alt={img.alt} inlineSize="fill" aspectRatio={ratio} objectFit="contain" />
+              <s-image src={img.url} alt={img.alt} inlineSize={ratio ? 'fill' : 'auto'} aspectRatio={ratio || undefined} objectFit="contain" />
             </s-box>
           ))}
         </s-grid>

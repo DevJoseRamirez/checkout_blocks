@@ -7,7 +7,8 @@ export default async () => {
 
 // The guarantee is a designed image so it can use exact brand colors, which
 // checkout components can't. Full width; height follows the image's ratio.
-const DEFAULT_RATIO = '225/211';
+// No ratio = height auto (image shows at its natural shape, scaled to fit).
+const DEFAULT_RATIO = null;
 
 // "1000/250", "1000x250" or "4" -> "1000/250" / "4/1"
 function parseRatio(value) {
@@ -38,7 +39,7 @@ function Extension() {
   if (!imageUrl) return null;
 
   const image = (
-    <s-image src={imageUrl} alt={altText} inlineSize="fill" aspectRatio={ratio} objectFit="contain" />
+    <s-image src={imageUrl} alt={altText} inlineSize={ratio ? 'fill' : 'auto'} aspectRatio={ratio || undefined} objectFit="contain" />
   );
 
   if (!maxWidth) return image;
